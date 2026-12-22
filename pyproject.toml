@@ -1,0 +1,34 @@
+[project]
+name = "telestrate"
+version = "0.1.0"
+description = "Frame-accurate video review with sections, drawing and stopwatches"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "av>=14",
+    "numpy>=2",
+    "PyOpenGL>=3.1.7",
+    "PySide6>=6.8",
+]
+
+[project.gui-scripts]
+telestrate = "telestrate.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/telestrate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
